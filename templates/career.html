@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Career - Career Guidance</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .career-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .career-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <div>
+                        <a href="/" class="flex items-center py-4 px-2">
+                            <span class="font-semibold text-gray-500 text-lg">Career Guidance</span>
+                        </a>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-1">
+                        <a href="/" class="py-4 px-2 text-gray-500 font-semibold hover:text-blue-500 transition duration-300">Home</a>
+                        <a href="/features" class="py-4 px-2 text-gray-500 font-semibold hover:text-blue-500 transition duration-300">Features</a>
+                        <a href="/career" class="py-4 px-2 text-blue-500 border-b-4 border-blue-500 font-semibold">My Career</a>
+                        <a href="/chat" class="py-4 px-2 text-gray-500 font-semibold hover:text-blue-500 transition duration-300">Chatbot</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="career-container">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Career Assessment</h1>
+        
+        {% if error %}
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6" role="alert">
+            <span class="block sm:inline">{{ error }}</span>
+        </div>
+        {% endif %}
+        
+        {% if not show_results %}
+        <!-- Skills Assessment Form -->
+        <div class="career-card">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Select Your Skills</h2>
+            <p class="text-gray-600 mb-6">Select the skills you have experience with to discover your ideal career path.</p>
+            
+            <form method="POST" action="{{ url_for('career') }}">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                    {% for skill, display_name in all_skills %}
+                    <div class="flex items-center">
+                        <input id="skill-{{ loop.index }}" name="skills" type="checkbox" value="{{ skill }}" 
+                               class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                        <label for="skill-{{ loop.index }}" class="ml-2 text-gray-700">{{ display_name }}</label>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-8">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-md shadow-sm transition duration-300">
+                        Get Career Recommendations
+                    </button>
+                </div>
+            </form>
+        </div>
+        {% else %}
+        <!-- Results Section -->
+        <div class="mb-8">
+            <a href="{{ url_for('career') }}" class="text-blue-500 hover:text-blue-700 flex items-center">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back to Skills Selection
+            </a>
+        </div>
+        
+        <div class="career-card mb-8">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-6">Your Career Matches</h2>
+            
+            {% if recommendations %}
+                {% for career, data in recommendations.items() %}
+                <div class="mb-8 pb-6 border-b border-gray-200 last:border-0 last:mb-0 last:pb-0">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800">{{ career }}</h3>
+                            <div class="mt-1 flex items-center">
+                                <div class="w-48 bg-gray-200 rounded-full h-2.5 mr-2">
+                                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: {{ data.score }}%"></div>
+                                </div>
+                                <span class="text-sm font-medium text-gray-600">{{ data.score }}% Match</span>
+                            </div>
+                        </div>
+                        <span class="mt-2 md:mt-0 text-sm text-gray-500">
+                            Matched {{ data.matched_skills|length }} of {{ data.total_skills }} key skills
+                        </span>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4 class="font-medium text-gray-700 mb-2">Your Matching Skills:</h4>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            {% for skill in data.matched_skills %}
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                {{ skill.skill }}
+                                <span class="ml-1 text-xs text-blue-600">({{ skill.category }})</span>
+                            </span>
+                            {% endfor %}
+                        </div>
+                        
+                        {% if data.missing_skills %}
+                        <div class="mt-4">
+                            <h4 class="font-medium text-gray-700 mb-2">Skills to Develop:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                {% for skill in data.missing_skills %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-800">
+                                    {{ skill }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-8">
+                    <p class="text-gray-600">No career matches found based on your selected skills.</p>
+                    <p class="mt-2 text-sm text-gray-500">Try selecting different skills or more skills to get better matches.</p>
+                    <a href="{{ url_for('career') }}" class="mt-4 inline-block text-blue-500 hover:text-blue-700">
+                        Back to Skills Selection
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Selected Skills -->
+        <div class="career-card">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Your Selected Skills</h2>
+            <div class="flex flex-wrap gap-2">
+                {% for skill in selected_skills %}
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                    {{ skill.replace('_', ' ').title() }}
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12">
+        <div class="max-w-6xl mx-auto px-4 py-6">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="text-center md:text-left">
+                    <p class="text-gray-500 text-sm">© 2023 Career Guidance. All rights reserved.</p>
+                </div>
+                <div class="flex justify-center md:justify-end mt-4 md:mt-0 space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-gray-600">
+                        <span class="sr-only">Privacy Policy</span>
+                        Privacy
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-gray-600">
+                        <span class="sr-only">Terms of Service</span>
+                        Terms
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-gray-600">
+                        <span class="sr-only">Contact</span>
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

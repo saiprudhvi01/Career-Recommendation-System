@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Career Recommendations</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --light-bg: #f8f9fa;
+            --dark-bg: #343a40;
+            --text-color: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), #2c3e50);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .recommendation-card {
+            border-left: 5px solid var(--primary-color);
+            margin-bottom: 1rem;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .recommendation-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            border-radius: 50%;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .skill-badge {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin: 2px;
+            display: inline-block;
+        }
+        
+        .insight-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Apply background color, image and reduce brightness of the background image */
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--background-image); /* Dynamically change the background */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-color);
+            position: relative; /* Ensure it works well with pseudo-elements */
+        }
+
+        /* Add a pseudo-element to apply the brightness effect */
+        body::before {
+            content: ''; /* Empty content */
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: var(--background-image);
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5); /* Adjust this value to reduce brightness */
+            z-index: -1; /* Place it behind the content */
+        }
+
+        /* Header Button Styles */
+        .nav-masthead .nav-link {
+            background-color: transparent;
+            color: var(--text-color); /* Text color based on theme */
+            padding: 10px 20px; /* Add more padding for better button sizing */
+            border-radius: 30px; /* Make it pill-shaped */
+            transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition */
+            margin-right: 15px; /* Add space between buttons */
+        }
+
+        /* Hover or focus effect for buttons */
+        .nav-masthead .nav-link:hover,
+        .nav-masthead .nav-link:focus {
+            background-color: var(--btn-bg); /* Background color change */
+            color: var(--btn-text); /* Text color change */
+            transform: scale(1.05); /* Slightly increase the size on hover for effect */
+        }
+
+        /* Active button (highlighted) */
+        .nav-masthead .active {
+            background-color: var(--btn-bg); /* Active button background */
+            color: var(--btn-text); /* Active button text color */
+            font-weight: bold; /* Make the active link bold */
+            transform: scale(1.05); /* Active state also has a little hover effect */
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+        }
+
+        /* Style the My Career button to match the header buttons */
+        .btn-custom {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            padding: 12px 30px; /* Adjust padding for better sizing */
+            border-radius: 20px 20px 0 0; /* Rounded top with flat bottom */
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: none;
+            font-weight: bold;
+        }
+
+        /* Hover effect for My Career button */
+        .btn-custom:hover {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            transform: scale(1.05); /* Slightly increase the size on hover */
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .card h5 {
+            font-weight: bold;
+        }
+    </style>
+      
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header text-center">
+        <div class="container">
+            <h1 class="display-4">Your Career Recommendations</h1>
+            <p class="lead">Based on your skills and academic performance</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Main Recommendations -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-bullseye me-2"></i>Top Career Matches</h4>
+            </div>
+            <div class="card-body">
+                {% if recommendations %}
+                    {% for rec in recommendations %}
+                    <div class="recommendation-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="recommendation-number">{{ loop.index }}</span>
+                                <h4 class="d-inline">{{ rec.career }}</h4>
+                            </div>
+                            <div class="badge bg-primary rounded-pill">{{ rec.score }}% Match</div>
+                        </div>
+                        <div class="mt-2">
+                            <div class="progress">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="width: {{ rec.score }}%" 
+                                     aria-valuenow="{{ rec.score }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="alert alert-warning">No recommendations available. Please check your input and try again.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Skill Analysis -->
+        {% if skill_scores %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Your Skill Analysis</h4>
+            </div>
+            <div class="card-body">
+                {% for skill, score in skill_scores.items() %}
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <span>{{ skill|title }}</span>
+                        <span>{{ "%0.0f"|format(score) }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-{{ 'success' if score > 70 else 'warning' if score > 40 else 'danger' }}" 
+                             role="progressbar" 
+                             style="width: {{ score }}%" 
+                             aria-valuenow="{{ score }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Next Steps -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-arrow-right me-2"></i>Next Steps</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="fas fa-search me-3 text-primary"></i>
+                        <div>
+                            <h6 class="mb-0">Research Recommended Careers</h6>
+                            <small class="text-muted">Learn more about the careers that match your profile</small>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="fas fa-graduation-cap me-3 text-success"></i>
+                        <div>
+                            <h6 class="mb-0">Explore Education Paths</h6>
+                            <small class="text-muted">Find degree programs that align with your interests</small>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="fas fa-briefcase me-3 text-warning"></i>
+                        <div>
+                            <h6 class="mb-0">Gain Experience</h6>
+                            <small class="text-muted">Look for internships or volunteer opportunities</small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Career Recommendation System | Powered by AI & Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add any interactive features here
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tooltip initialization
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+</body>
+</html>
+        class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+        id="bd-theme"
+        type="button"
+        aria-expanded="false"
+        data-bs-toggle="dropdown"
+        aria-label="Toggle theme (auto)"
+      >
+        <i class="bi bi-circle-half"></i>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center"
+            data-bs-theme-value="light"
+            aria-pressed="false"
+          >
+            <i class="bi bi-sun-fill me-2"></i>
+            Light
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center"
+            data-bs-theme-value="dark"
+            aria-pressed="false"
+          >
+            <i class="bi bi-moon-stars-fill me-2"></i>
+            Dark
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="dropdown-item d-flex align-items-center active"
+            data-bs-theme-value="auto"
+            aria-pressed="true"
+          >
+            <i class="bi bi-circle-half me-2"></i>
+            Auto
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Header Section -->
+    <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+        <header class="mb-auto">
+            <div>
+              <h3 class="float-md-start mb-0">Career Recommendation</h3>
+              <nav class="nav nav-masthead justify-content-center float-md-end">
+                <a class="nav-link fw-bold py-1 px-0" href="/">Home</a>
+                <a class="nav-link fw-bold py-1 px-0" href="/features">Features</a>
+                <a class="nav-link fw-bold py-1 px-0" href="/contact">Contact</a>
+              </nav>
+            </div>
+          </header>
+
+      <!-- Main Content Section -->
+      <main class="px-3">
+        <h1>Top Recommended Studies with Probabilities</h1>
+        <div class="card">
+            <h5>Recommended Careers</h5>
+            <ul class="list-group mt-3">
+                {% for recommendation in recommendations %}
+                    <li class="list-group-item">{{ recommendation[0] }} with probability {{ recommendation[1] }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+      </main>
+
+      <!-- Footer Section -->
+      <footer class="mt-auto text-center p-3">
+        <p>
+            © 2024 Career Recommendation. All rights reserved.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Theme Toggle Logic
+      document.querySelectorAll("[data-bs-theme-value]").forEach((themeButton) => {
+        themeButton.addEventListener("click", () => {
+          const theme = themeButton.getAttribute("data-bs-theme-value");
+          document.documentElement.setAttribute("data-bs-theme", theme);
+
+          // Mark the clicked button as active
+          document.querySelectorAll("[data-bs-theme-value]").forEach((btn) => {
+            btn.setAttribute("aria-pressed", btn === themeButton ? "true" : "false");
+            btn.classList.toggle("active", btn === themeButton);
+          });
+        });
+      });
+
+      // Background image rotation with smooth transitions
+      const backgroundImages = [
+        '/static/img0.jpg',
+        '/static/img1.jpg',
+        '/static/img2.jpeg',
+        '/static/img3.jpg',
+      ];
+
+      let currentIndex = 0;
+
+      function changeBackgroundImage() {
+        const body = document.body;
+
+        // Trigger fade-out
+        body.classList.add('transitioning');
+
+        // Wait for the fade-out to complete, then change the image
+        setTimeout(() => {
+          body.style.setProperty('--background-image', `url(${backgroundImages[currentIndex]})`);
+          currentIndex = (currentIndex + 1) % backgroundImages.length; // Cycle through images
+
+          // Trigger fade-in
+          body.classList.remove('transitioning');
+        }, 1000); // Match the transition duration in CSS (1s)
+      }
+
+      // Initial call to set the background
+      changeBackgroundImage();
+
+      // Change the image every 4 seconds
+      setInterval(changeBackgroundImage, 4000);
+    </script>
+  </body>
+</html>
